@@ -1,10 +1,11 @@
 using NUnit.Framework;
+using Unity.Cinemachine;
 using Unity.VisualScripting;
 using UnityEditor.Callbacks;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class playerController : MonoBehaviour
+public class playerController : Singleton<playerController>
 {   
     [Header("Player Component References")]
     [SerializeField] Rigidbody2D rb;
@@ -17,6 +18,11 @@ public class playerController : MonoBehaviour
     [SerializeField] LayerMask groundLayer;
     [SerializeField] Transform groundCheck;
     private float horizontal;
+    public bool IsFacingRight = true;
+    
+    [Header("Camera")]
+    public CinemachineCamera cam;
+    
     private void FixedUpdate(){
         rb.linearVelocity = new Vector2(horizontal*speed, rb.linearVelocityY);
     } 

@@ -12,15 +12,15 @@ public class CameraFollowPlayer : MonoBehaviour
     
     private Coroutine _flipRoutine;
     
-    private GameObject _player;
+    private playerController _player;
     
     private bool facingRight = true;
 
     private void Awake()
     {
-        _player = _playerTransform.gameObject; //.GetComponent<Player>();
+        _player = _playerTransform.GetComponent<playerController>();
 
-        //facingRight = _player.IsFacingRight;
+        facingRight = _player.IsFacingRight;
     }
 
     private void Update()
