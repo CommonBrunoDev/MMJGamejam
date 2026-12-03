@@ -4,7 +4,13 @@ using UnityEngine;
 
 public class CameraFocusZone : MonoBehaviour
 {
-    [SerializeField] private CinemachineCamera zoneCam;
+    private CinemachineCamera zoneCam;
+
+    private void Start()
+    {
+        zoneCam =  GetComponent<CinemachineCamera>();
+    }
+
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.tag == "Player") { CameraManager.Instance.SwitchToCamera(zoneCam); }
